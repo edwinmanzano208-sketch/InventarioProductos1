@@ -32,7 +32,7 @@ namespace CapaNegocio
             return datos.ValorTotalInventario();
         }
 
-        // Validaciones: devuelve "" si todo está bien, o el mensaje de error
+        
         private string Validar(int idProducto, string codigo, string nombre, string precio, string stock, int idCategoria)
         {
             if (codigo.Trim() == "")
@@ -77,7 +77,7 @@ namespace CapaNegocio
             return "";
         }
 
-        // Operaciones: devuelven "" si se hizo, o el mensaje de error
+        // esto devuelve "" si se hizo, o el mensaje de error
         public string Insertar(string codigo, string nombre, string precio, string stock, int idCategoria)
         {
             string error = Validar(0, codigo, nombre, precio, stock, idCategoria);
