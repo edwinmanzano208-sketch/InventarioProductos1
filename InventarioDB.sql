@@ -19,6 +19,13 @@ CREATE TABLE Producto (
     CONSTRAINT FK_Producto_Categoria
         FOREIGN KEY (IdCategoria) REFERENCES Categoria(IdCategoria)
 );
+
+-- Tabla para el login de la aplicación
+CREATE TABLE Usuario (
+    IdUsuario     INT IDENTITY(1,1) PRIMARY KEY,
+    NombreUsuario NVARCHAR(30) NOT NULL UNIQUE,
+    Contrasena    NVARCHAR(30) NOT NULL
+);
 GO
 
 INSERT INTO Categoria (Nombre) VALUES
@@ -32,4 +39,7 @@ INSERT INTO Producto (Codigo, Nombre, Precio, Stock, IdCategoria) VALUES
 ('P005', 'Detergente 1L',   150.00,  15, 3),
 ('P006', 'Cuaderno',         45.00,   2, 4),
 ('P007', 'Leche 1L',         75.00,  30, 5);
+
+INSERT INTO Usuario (NombreUsuario, Contrasena) VALUES
+('admin', '1234');
 GO
