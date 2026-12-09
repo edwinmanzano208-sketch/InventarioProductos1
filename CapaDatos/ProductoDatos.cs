@@ -4,9 +4,10 @@ using Microsoft.Data.SqlClient;
 
 namespace CapaDatos
 {
-    public class ProductoDatos
+    public class ProductoDatos : BaseDatos
     {
-        // Consulta base que se reutiliza en varios métodos
+        // Este constructor le dice a la clase base cuál es su tabla y su llave gg
+        public ProductoDatos() : base("Producto", "IdProducto") { }
         private string consulta =
             "SELECT p.IdProducto, p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria, c.Nombre AS Categoria " +
             "FROM Producto p INNER JOIN Categoria c ON p.IdCategoria = c.IdCategoria ";
@@ -19,7 +20,7 @@ namespace CapaDatos
             return tabla;
         }
 
-        public DataTable Listar()
+        public override DataTable Listar()
         {
             using (SqlConnection con = new SqlConnection(Conexion.Cadena))
             {
@@ -106,15 +107,5 @@ namespace CapaDatos
             }
         }
 
-        public void Eliminar(int idProducto)
-        {
-            using (SqlConnection con = new SqlConnection(Conexion.Cadena))
-            {
-                SqlCommand cmd = new SqlCommand("DELETE FROM Producto WHERE IdProducto = @IdProducto", con);
-                cmd.Parameters.AddWithValue("@IdProducto", idProducto);
-                con.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
     }
 } 

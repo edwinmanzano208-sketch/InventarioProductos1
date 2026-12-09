@@ -21,6 +21,7 @@ namespace CapaPresentacion
             btnStockBajo.Click += btnStockBajo_Click;
             btnMostrarTodos.Click += btnMostrarTodos_Click;
             dgvProductos.CellClick += dgvProductos_CellClick;
+            btnHabilitar.Click += btnHabilitar_Click;
         }
 
         void CargarProductos()
@@ -38,9 +39,27 @@ namespace CapaPresentacion
             cboCategoria.SelectedIndex = -1;
             idSeleccionado = 0;
         }
+        // Esto de aqui Habilita o deshabilita los campos de entrada y los botones de acción
+        void HabilitarCampos(bool estado)
+        {
+            txtCodigo.Enabled = estado;
+            txtNombre.Enabled = estado;
+            txtPrecio.Enabled = estado;
+            txtStock.Enabled = estado;
+            cboCategoria.Enabled = estado;
+            btnGuardar.Enabled = estado;
+            btnModificar.Enabled = estado;
+            btnEliminar.Enabled = estado;
+            btnLimpiar.Enabled = estado;
+        }
 
+        void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            HabilitarCampos(true);
+        }
         void FrmProducto_Load(object sender, EventArgs e)
         {
+            HabilitarCampos(false);
             try
             {
                 cboCategoria.DisplayMember = "Nombre";
