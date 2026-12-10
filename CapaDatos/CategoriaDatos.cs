@@ -3,9 +3,12 @@ using Microsoft.Data.SqlClient;
 
 namespace CapaDatos
 {
-    public class CategoriaDatos
+    public class CategoriaDatos : BaseDatos
     {
-        public DataTable Listar()
+        // El constructor le dice a la clase base cuál es su tabla y su llave
+        public CategoriaDatos() : base("Categoria", "IdCategoria") { }
+
+        public override DataTable Listar()
         {
             using (SqlConnection con = new SqlConnection(Conexion.Cadena))
             {
