@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 namespace CapaPresentacion
 {
     partial class FrmProducto
@@ -16,6 +16,7 @@ namespace CapaPresentacion
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmProducto));
             lblCodigo = new Label();
             lblNombre = new Label();
             lblPrecio = new Label();
@@ -48,7 +49,9 @@ namespace CapaPresentacion
             mnuSalir = new ToolStripMenuItem();
             btnCategorias = new Button();
             btnAcercaDe = new Button();
+            picLogo = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
             // 
             // lblCodigo
@@ -281,6 +284,15 @@ namespace CapaPresentacion
             btnAcercaDe.Size = new Size(120, 40);
             btnAcercaDe.Text = "Acerca de";
 
+            // TODO: logo del inventario
+            picLogo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            picLogo.Image = (Image)resources.GetObject("picLogo.Image");
+            picLogo.Location = new Point(835, 45);
+            picLogo.Name = "picLogo";
+            picLogo.Size = new Size(170, 145);
+            picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            picLogo.TabStop = false;
+
             // 
             // FrmProducto
             // 
@@ -290,6 +302,7 @@ namespace CapaPresentacion
             Controls.Add(btnHabilitar);
             Controls.Add(btnCategorias);
             Controls.Add(btnAcercaDe);
+            Controls.Add(picLogo);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Controls.Add(lblCodigo);
@@ -317,6 +330,7 @@ namespace CapaPresentacion
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Inventario de productos";
             ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -353,5 +367,6 @@ namespace CapaPresentacion
         private ToolStripMenuItem mnuSalir;
         private Button btnCategorias;
         private Button btnAcercaDe;
+        private PictureBox picLogo;
     }
 }
