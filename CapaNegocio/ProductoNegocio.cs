@@ -32,66 +32,50 @@ namespace CapaNegocio
             return datos.ValorTotalInventario();
         }
 
-        
-        private string Validar(int idProducto, string codigo, string nombre, string precio, string stock, int idCategoria)
+        // Validaciones: devuelve "" si todo está bien, o el mensaje de error
+        private string Validar(Producto p, string precio, string stock)
         {
-            if (codigo.Trim() == "")
-            {
-                return "El código es obligatorio.";
-            }
-            if (nombre.Trim() == "")
-            {
-                return "El nombre es obligatorio.";
-            }
-
+            // Primero se revisa que precio y stock sean números
             decimal precioNumero;
             if (!decimal.TryParse(precio, out precioNumero))
             {
                 return "El precio debe ser un número.";
             }
-            if (precioNumero <= 0)
-            {
-                return "El precio debe ser mayor que 0.";
-            }
-
             int stockNumero;
             if (!int.TryParse(stock, out stockNumero))
             {
                 return "El stock debe ser un número entero.";
             }
-            if (stockNumero < 0)
-            {
-                return "El stock no puede ser negativo.";
-            }
+            p.Precio = precioNumero;
+            p.Stock = stockNumero;
 
-            if (idCategoria <= 0)
-            {
-                return "Debe seleccionar una categoría.";
-            }
-
-            if (datos.ExisteCodigo(codigo.Trim(), idProducto))
-            {
-                return "Ya existe un producto con ese código.";
-            }
-
-            return "";
-        }
-
-        // esto devuelve "" si se hizo, o el mensaje de error
-        public string Insertar(string codigo, string nombre, string precio, string stock, int idCategoria)
-        {
-            string error = Validar(0, codigo, nombre, precio, stock, idCategoria);
+            // Las demás reglas las revisa la propia entidad
+            string error = p.Validar();
             if (error != "")
             {
                 return error;
             }
 
+            if (datos.ExisteCodigo(p.Codigo, p.IdProducto))
+            {
+                return "Ya existe un producto con ese código.";
+            }
+            return "";
+        }
+
+        // Estos métodos devuelven "" si se hizo, o el mensaje de error
+        public string Insertar(string codigo, string nombre, string precio, string stock, int idCategoria)
+        {
             Producto p = new Producto();
             p.Codigo = codigo.Trim();
             p.Nombre = nombre.Trim();
-            p.Precio = decimal.Parse(precio);
-            p.Stock = int.Parse(stock);
             p.IdCategoria = idCategoria;
+
+            string error = Validar(p, precio, stock);
+            if (error != "")
+            {
+                return error;
+            }
 
             datos.Insertar(p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria);
             return "";
@@ -104,19 +88,17 @@ namespace CapaNegocio
                 return "Seleccione un producto de la lista.";
             }
 
-            string error = Validar(idProducto, codigo, nombre, precio, stock, idCategoria);
-            if (error != "")
-            {
-                return error;
-            }
-
             Producto p = new Producto();
             p.IdProducto = idProducto;
             p.Codigo = codigo.Trim();
             p.Nombre = nombre.Trim();
-            p.Precio = decimal.Parse(precio);
-            p.Stock = int.Parse(stock);
             p.IdCategoria = idCategoria;
+
+            string error = Validar(p, precio, stock);
+            if (error != "")
+            {
+                return error;
+            }
 
             datos.Modificar(p.IdProducto, p.Codigo, p.Nombre, p.Precio, p.Stock, p.IdCategoria);
             return "";

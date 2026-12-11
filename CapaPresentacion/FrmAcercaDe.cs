@@ -7,5 +7,10 @@ namespace CapaPresentacion
             InitializeComponent();
             btnCerrar.Click += (s, e) => Close();
         }
+
+        private void lblIntegrantes_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

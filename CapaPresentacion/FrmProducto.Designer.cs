@@ -51,6 +51,7 @@ namespace CapaPresentacion
             btnAcercaDe = new Button();
             picLogo = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
+            menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
             // 
@@ -247,52 +248,93 @@ namespace CapaPresentacion
             btnHabilitar.TabIndex = 20;
             btnHabilitar.Text = "Habilitar";
             btnHabilitar.UseVisualStyleBackColor = true;
-            // TODO: menu de navegacion (entrada, consulta, sistema)
-            mnuCategoria.Name = "mnuCategoria";
-            mnuCategoria.Text = "Categoría";
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.ImageScalingSize = new Size(20, 20);
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuEntrada, mnuConsulta, mnuSistema });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1029, 28);
+            menuStrip1.TabIndex = 24;
+            // 
+            // mnuEntrada
+            // 
             mnuEntrada.DropDownItems.AddRange(new ToolStripItem[] { mnuCategoria });
             mnuEntrada.Name = "mnuEntrada";
+            mnuEntrada.Size = new Size(74, 24);
             mnuEntrada.Text = "Entrada";
-
-            mnuConsultaProductos.Name = "mnuConsultaProductos";
-            mnuConsultaProductos.Text = "Productos";
-            mnuConsultaCategorias.Name = "mnuConsultaCategorias";
-            mnuConsultaCategorias.Text = "Categorías";
+            // 
+            // mnuCategoria
+            // 
+            mnuCategoria.Name = "mnuCategoria";
+            mnuCategoria.Size = new Size(157, 26);
+            mnuCategoria.Text = "Categoría";
+            // 
+            // mnuConsulta
+            // 
             mnuConsulta.DropDownItems.AddRange(new ToolStripItem[] { mnuConsultaProductos, mnuConsultaCategorias });
             mnuConsulta.Name = "mnuConsulta";
+            mnuConsulta.Size = new Size(80, 24);
             mnuConsulta.Text = "Consulta";
-
-            mnuAcercaDe.Name = "mnuAcercaDe";
-            mnuAcercaDe.Text = "Acerca de";
-            mnuSalir.Name = "mnuSalir";
-            mnuSalir.Text = "Salir";
+            // 
+            // mnuConsultaProductos
+            // 
+            mnuConsultaProductos.Name = "mnuConsultaProductos";
+            mnuConsultaProductos.Size = new Size(163, 26);
+            mnuConsultaProductos.Text = "Productos";
+            // 
+            // mnuConsultaCategorias
+            // 
+            mnuConsultaCategorias.Name = "mnuConsultaCategorias";
+            mnuConsultaCategorias.Size = new Size(163, 26);
+            mnuConsultaCategorias.Text = "Categorías";
+            // 
+            // mnuSistema
+            // 
             mnuSistema.DropDownItems.AddRange(new ToolStripItem[] { mnuAcercaDe, mnuSalir });
             mnuSistema.Name = "mnuSistema";
+            mnuSistema.Size = new Size(75, 24);
             mnuSistema.Text = "Sistema";
-
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuEntrada, mnuConsulta, mnuSistema });
-            menuStrip1.Name = "menuStrip1";
-
-            // TODO: botones que abren los otros formularios
+            // 
+            // mnuAcercaDe
+            // 
+            mnuAcercaDe.Name = "mnuAcercaDe";
+            mnuAcercaDe.Size = new Size(158, 26);
+            mnuAcercaDe.Text = "Acerca de";
+            // 
+            // mnuSalir
+            // 
+            mnuSalir.Name = "mnuSalir";
+            mnuSalir.Size = new Size(158, 26);
+            mnuSalir.Text = "Salir";
+            // 
+            // btnCategorias
+            // 
             btnCategorias.Location = new Point(457, 165);
             btnCategorias.Name = "btnCategorias";
             btnCategorias.Size = new Size(120, 40);
+            btnCategorias.TabIndex = 21;
             btnCategorias.Text = "Categorías";
-
+            // 
+            // btnAcercaDe
+            // 
             btnAcercaDe.Location = new Point(590, 165);
             btnAcercaDe.Name = "btnAcercaDe";
             btnAcercaDe.Size = new Size(120, 40);
+            btnAcercaDe.TabIndex = 22;
             btnAcercaDe.Text = "Acerca de";
-
-            // TODO: logo del inventario
+            // 
+            // picLogo
+            // 
             picLogo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             picLogo.Image = (Image)resources.GetObject("picLogo.Image");
-            picLogo.Location = new Point(835, 45);
+            picLogo.Location = new Point(836, 34);
             picLogo.Name = "picLogo";
             picLogo.Size = new Size(170, 145);
             picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            picLogo.TabIndex = 23;
             picLogo.TabStop = false;
-
             // 
             // FrmProducto
             // 
@@ -304,7 +346,6 @@ namespace CapaPresentacion
             Controls.Add(btnAcercaDe);
             Controls.Add(picLogo);
             Controls.Add(menuStrip1);
-            MainMenuStrip = menuStrip1;
             Controls.Add(lblCodigo);
             Controls.Add(lblNombre);
             Controls.Add(lblPrecio);
@@ -325,11 +366,14 @@ namespace CapaPresentacion
             Controls.Add(btnMostrarTodos);
             Controls.Add(dgvProductos);
             Controls.Add(lblValorTotal);
+            MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 4, 3, 4);
             Name = "FrmProducto";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Inventario de productos";
             ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             ResumeLayout(false);
             PerformLayout();
