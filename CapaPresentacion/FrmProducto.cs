@@ -4,7 +4,7 @@ namespace CapaPresentacion
 {
     public partial class FrmProducto : Form
     {
-        ProductoNegocio productoNegocio = new ProductoNegocio();        
+        ProductoNegocio productoNegocio = new ProductoNegocio();
         CategoriaNegocio categoriaNegocio = new CategoriaNegocio();
         int idSeleccionado = 0;
 
@@ -31,6 +31,43 @@ namespace CapaPresentacion
             btnAcercaDe.Click += AbrirAcercaDe;
             mnuAcercaDe.Click += AbrirAcercaDe;
             mnuSalir.Click += (s, e) => Close();
+
+            // Al mostrarse el principal, se abre el login
+            Shown += FrmProducto_Shown;
+        }
+
+        // El principal abre primero, pero vacío, y encima se muestra el login.
+        // Si el login se valida, se cierra, se cargan los datos y el principal sigue abierto.
+        // Si se cancela, se cierra todo el programa.
+        void FrmProducto_Shown(object? sender, EventArgs e)
+        {
+            FrmLogin login = new FrmLogin();
+
+            if (login.ShowDialog() == DialogResult.OK)
+            {
+                CargarDatosIniciales();
+            }
+            else
+            {
+                Close();
+            }
+        }
+
+        // Carga la lista de categorías y los productos (solo después del login)
+        void CargarDatosIniciales()
+        {
+            try
+            {
+                cboCategoria.DisplayMember = "Nombre";
+                cboCategoria.ValueMember = "IdCategoria";
+                cboCategoria.DataSource = categoriaNegocio.Listar();
+                cboCategoria.SelectedIndex = -1;
+                CargarProductos();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los datos: " + ex.Message);
+            }
         }
 
         void AbrirCategoria(object? sender, EventArgs e)
@@ -86,21 +123,11 @@ namespace CapaPresentacion
         {
             HabilitarCampos(true);
         }
+
+        // Al abrir, los campos quedan deshabilitados y todavía no se muestran datos
         void FrmProducto_Load(object sender, EventArgs e)
         {
             HabilitarCampos(false);
-            try
-            {
-                cboCategoria.DisplayMember = "Nombre";
-                cboCategoria.ValueMember = "IdCategoria";
-                cboCategoria.DataSource = categoriaNegocio.Listar();
-                cboCategoria.SelectedIndex = -1;
-                CargarProductos();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al cargar los datos: " + ex.Message);
-            }
         }
 
         void btnGuardar_Click(object sender, EventArgs e)
