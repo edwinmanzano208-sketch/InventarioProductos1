@@ -4,8 +4,9 @@ namespace CapaDatos
 {
     // Acceso a la tabla Usuario.
     // Solo habla con la base de datos: no valida reglas.
-    public class UsuarioDatos
-    {
+    public class UsuarioDatos : BaseDatos
+    {        // El constructor le dice a la clase base cuál es su tabla y su llave
+        public UsuarioDatos() : base("Usuario", "IdUsuario") { }
         // Devuelve true si existe un usuario con ese nombre y contraseña
         public bool ValidarLogin(string nombreUsuario, string contrasena)
         {

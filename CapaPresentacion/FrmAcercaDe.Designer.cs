@@ -19,31 +19,46 @@ namespace CapaPresentacion
             lblIntegrantes = new Label();
             btnCerrar = new Button();
             SuspendLayout();
-
+            // 
+            // lblTitulo
+            // 
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblTitulo.Location = new Point(20, 20);
+            lblTitulo.Location = new Point(23, 27);
             lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(239, 28);
+            lblTitulo.TabIndex = 0;
             lblTitulo.Text = "Inventario de productos";
-
-            // TODO: poner los nombres reales del grupo
+            // 
+            // lblIntegrantes
+            // 
             lblIntegrantes.AutoSize = true;
-            lblIntegrantes.Location = new Point(20, 60);
+            lblIntegrantes.Location = new Point(23, 80);
             lblIntegrantes.Name = "lblIntegrantes";
-            lblIntegrantes.Text = "Integrantes:\r\n\r\nPersona 1\r\nPersona 2\r\nJuan Daniel\r\nPersona 4";
-
-            btnCerrar.Location = new Point(130, 190);
+            lblIntegrantes.Size = new Size(130, 180);
+            lblIntegrantes.TabIndex = 1;
+            lblIntegrantes.Text = "Integrantes:\r\n\r\nEdwin Manzano\r\n\r\nMaiquelys Areche \r\n\r\nJuan Daniel\r\n\r\n Abel Etius";
+            lblIntegrantes.Click += lblIntegrantes_Click;
+            // 
+            // btnCerrar
+            // 
+            btnCerrar.Location = new Point(149, 253);
+            btnCerrar.Margin = new Padding(3, 4, 3, 4);
             btnCerrar.Name = "btnCerrar";
-            btnCerrar.Size = new Size(75, 30);
+            btnCerrar.Size = new Size(86, 40);
+            btnCerrar.TabIndex = 2;
             btnCerrar.Text = "Cerrar";
-
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            // 
+            // FrmAcercaDe
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(340, 240);
+            ClientSize = new Size(389, 320);
             Controls.Add(lblTitulo);
             Controls.Add(lblIntegrantes);
             Controls.Add(btnCerrar);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmAcercaDe";

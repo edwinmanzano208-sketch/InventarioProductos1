@@ -18,5 +18,31 @@ namespace CapaDatos
                 return tabla;
             }
         }
+        // Comprueba si ya hay una categoría con ese nombre
+        public bool ExisteNombre(string nombre)
+        {
+            using (SqlConnection con = new SqlConnection(Conexion.Cadena))
+            {
+                SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Categoria WHERE Nombre = @Nombre", con);
+                cmd.Parameters.AddWithValue("@Nombre", nombre);
+                con.Open();
+                int cantidad = (int)cmd.ExecuteScalar();
+                return cantidad > 0;
+            }
+        }
+
+        public void Insertar(string nombre)
+        {
+            using (SqlConnection con = new SqlConnection(Conexion.Cadena))
+            {
+                SqlCommand cmd = new SqlCommand("INSERT INTO Categoria (Nombre) VALUES (@Nombre)", con);
+                cmd.Parameters.AddWithValue("@Nombre", nombre);
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+
+
     }
 }

@@ -1,8 +1,7 @@
 ﻿namespace CapaNegocio
 {
-    public class Categoria
+    public class Categoria : Entidad
     {
         public int IdCategoria { get; set; }
-        public string Nombre { get; set; } = "";
     }
 }

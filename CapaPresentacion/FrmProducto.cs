@@ -73,8 +73,25 @@ namespace CapaPresentacion
         void AbrirCategoria(object? sender, EventArgs e)
         {
             new FrmCategoria().ShowDialog();
+
+            // Al volver, se recarga la lista por si se agregó una categoría nueva
+            CargarCategorias();
         }
 
+        void CargarCategorias()
+        {
+            try
+            {
+                cboCategoria.DisplayMember = "Nombre";
+                cboCategoria.ValueMember = "IdCategoria";
+                cboCategoria.DataSource = categoriaNegocio.Listar();
+                cboCategoria.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar las categorías: " + ex.Message);
+            }
+        }
         void AbrirConsultaProductos(object? sender, EventArgs e)
         {
             new FrmConsultaProductos().ShowDialog();
