@@ -13,8 +13,22 @@ namespace CapaPresentacion
         {
             InitializeComponent();
 
+            Load += FrmLogin_Load;
             btnEntrar.Click += btnEntrar_Click;
             btnCancelar.Click += btnCancelar_Click;
+        }
+
+        // Al abrir el formulario se carga el logo
+        void FrmLogin_Load(object? sender, EventArgs e)
+        {
+            // El logo se copia junto al programa (Copy if newer)
+            string rutaLogo = Path.Combine(Application.StartupPath, "logo.jpeg");
+
+            // Si el archivo no está, el formulario abre igual, solo sin logo
+            if (File.Exists(rutaLogo))
+            {
+                picLogo.Image = Image.FromFile(rutaLogo);
+            }
         }
 
         void btnEntrar_Click(object? sender, EventArgs e)
