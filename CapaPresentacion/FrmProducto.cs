@@ -22,6 +22,35 @@ namespace CapaPresentacion
             btnMostrarTodos.Click += btnMostrarTodos_Click;
             dgvProductos.CellClick += dgvProductos_CellClick;
             btnHabilitar.Click += btnHabilitar_Click;
+
+            // TODO: botones y menu que abren los otros formularios
+            btnCategorias.Click += AbrirCategoria;
+            mnuCategoria.Click += AbrirCategoria;
+            mnuConsultaProductos.Click += AbrirConsultaProductos;
+            mnuConsultaCategorias.Click += AbrirConsultaCategorias;
+            btnAcercaDe.Click += AbrirAcercaDe;
+            mnuAcercaDe.Click += AbrirAcercaDe;
+            mnuSalir.Click += (s, e) => Close();
+        }
+
+        void AbrirCategoria(object? sender, EventArgs e)
+        {
+            new FrmCategoria().ShowDialog();
+        }
+
+        void AbrirConsultaProductos(object? sender, EventArgs e)
+        {
+            new FrmConsultaProductos().ShowDialog();
+        }
+
+        void AbrirConsultaCategorias(object? sender, EventArgs e)
+        {
+            new FrmConsultaCategorias().ShowDialog();
+        }
+
+        void AbrirAcercaDe(object? sender, EventArgs e)
+        {
+            new FrmAcercaDe().ShowDialog();
         }
 
         void CargarProductos()

@@ -37,13 +37,24 @@ namespace CapaPresentacion
             dgvProductos = new DataGridView();
             lblValorTotal = new Label();
             btnHabilitar = new Button();
+            menuStrip1 = new MenuStrip();
+            mnuEntrada = new ToolStripMenuItem();
+            mnuCategoria = new ToolStripMenuItem();
+            mnuConsulta = new ToolStripMenuItem();
+            mnuConsultaProductos = new ToolStripMenuItem();
+            mnuConsultaCategorias = new ToolStripMenuItem();
+            mnuSistema = new ToolStripMenuItem();
+            mnuAcercaDe = new ToolStripMenuItem();
+            mnuSalir = new ToolStripMenuItem();
+            btnCategorias = new Button();
+            btnAcercaDe = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
             SuspendLayout();
             // 
             // lblCodigo
             // 
             lblCodigo.AutoSize = true;
-            lblCodigo.Location = new Point(23, 31);
+            lblCodigo.Location = new Point(23, 63);
             lblCodigo.Name = "lblCodigo";
             lblCodigo.Size = new Size(61, 20);
             lblCodigo.TabIndex = 0;
@@ -52,7 +63,7 @@ namespace CapaPresentacion
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(23, 77);
+            lblNombre.Location = new Point(23, 109);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 1;
@@ -61,7 +72,7 @@ namespace CapaPresentacion
             // lblPrecio
             // 
             lblPrecio.AutoSize = true;
-            lblPrecio.Location = new Point(23, 124);
+            lblPrecio.Location = new Point(23, 156);
             lblPrecio.Name = "lblPrecio";
             lblPrecio.Size = new Size(53, 20);
             lblPrecio.TabIndex = 2;
@@ -70,7 +81,7 @@ namespace CapaPresentacion
             // lblStock
             // 
             lblStock.AutoSize = true;
-            lblStock.Location = new Point(23, 171);
+            lblStock.Location = new Point(23, 203);
             lblStock.Name = "lblStock";
             lblStock.Size = new Size(48, 20);
             lblStock.TabIndex = 3;
@@ -79,7 +90,7 @@ namespace CapaPresentacion
             // lblCategoria
             // 
             lblCategoria.AutoSize = true;
-            lblCategoria.Location = new Point(23, 217);
+            lblCategoria.Location = new Point(23, 249);
             lblCategoria.Name = "lblCategoria";
             lblCategoria.Size = new Size(77, 20);
             lblCategoria.TabIndex = 4;
@@ -87,7 +98,7 @@ namespace CapaPresentacion
             // 
             // txtCodigo
             // 
-            txtCodigo.Location = new Point(114, 27);
+            txtCodigo.Location = new Point(114, 59);
             txtCodigo.Margin = new Padding(3, 4, 3, 4);
             txtCodigo.Name = "txtCodigo";
             txtCodigo.Size = new Size(228, 27);
@@ -95,7 +106,7 @@ namespace CapaPresentacion
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(114, 73);
+            txtNombre.Location = new Point(114, 105);
             txtNombre.Margin = new Padding(3, 4, 3, 4);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(228, 27);
@@ -103,7 +114,7 @@ namespace CapaPresentacion
             // 
             // txtPrecio
             // 
-            txtPrecio.Location = new Point(114, 120);
+            txtPrecio.Location = new Point(114, 152);
             txtPrecio.Margin = new Padding(3, 4, 3, 4);
             txtPrecio.Name = "txtPrecio";
             txtPrecio.Size = new Size(228, 27);
@@ -111,7 +122,7 @@ namespace CapaPresentacion
             // 
             // txtStock
             // 
-            txtStock.Location = new Point(114, 167);
+            txtStock.Location = new Point(114, 199);
             txtStock.Margin = new Padding(3, 4, 3, 4);
             txtStock.Name = "txtStock";
             txtStock.Size = new Size(228, 27);
@@ -120,7 +131,7 @@ namespace CapaPresentacion
             // cboCategoria
             // 
             cboCategoria.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboCategoria.Location = new Point(114, 213);
+            cboCategoria.Location = new Point(114, 245);
             cboCategoria.Margin = new Padding(3, 4, 3, 4);
             cboCategoria.Name = "cboCategoria";
             cboCategoria.Size = new Size(228, 28);
@@ -128,7 +139,7 @@ namespace CapaPresentacion
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(23, 267);
+            btnGuardar.Location = new Point(23, 299);
             btnGuardar.Margin = new Padding(3, 4, 3, 4);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(80, 40);
@@ -137,7 +148,7 @@ namespace CapaPresentacion
             // 
             // btnModificar
             // 
-            btnModificar.Location = new Point(114, 267);
+            btnModificar.Location = new Point(114, 299);
             btnModificar.Margin = new Padding(3, 4, 3, 4);
             btnModificar.Name = "btnModificar";
             btnModificar.Size = new Size(95, 40);
@@ -146,7 +157,7 @@ namespace CapaPresentacion
             // 
             // btnEliminar
             // 
-            btnEliminar.Location = new Point(229, 267);
+            btnEliminar.Location = new Point(229, 299);
             btnEliminar.Margin = new Padding(3, 4, 3, 4);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(80, 40);
@@ -155,7 +166,7 @@ namespace CapaPresentacion
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(337, 267);
+            btnLimpiar.Location = new Point(337, 299);
             btnLimpiar.Margin = new Padding(3, 4, 3, 4);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(80, 40);
@@ -164,7 +175,7 @@ namespace CapaPresentacion
             // 
             // txtBuscar
             // 
-            txtBuscar.Location = new Point(457, 27);
+            txtBuscar.Location = new Point(457, 59);
             txtBuscar.Margin = new Padding(3, 4, 3, 4);
             txtBuscar.Name = "txtBuscar";
             txtBuscar.Size = new Size(228, 27);
@@ -172,7 +183,7 @@ namespace CapaPresentacion
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(697, 24);
+            btnBuscar.Location = new Point(697, 56);
             btnBuscar.Margin = new Padding(3, 4, 3, 4);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(86, 36);
@@ -181,7 +192,7 @@ namespace CapaPresentacion
             // 
             // btnStockBajo
             // 
-            btnStockBajo.Location = new Point(457, 80);
+            btnStockBajo.Location = new Point(457, 112);
             btnStockBajo.Margin = new Padding(3, 4, 3, 4);
             btnStockBajo.Name = "btnStockBajo";
             btnStockBajo.Size = new Size(217, 40);
@@ -190,7 +201,7 @@ namespace CapaPresentacion
             // 
             // btnMostrarTodos
             // 
-            btnMostrarTodos.Location = new Point(686, 80);
+            btnMostrarTodos.Location = new Point(686, 112);
             btnMostrarTodos.Margin = new Padding(3, 4, 3, 4);
             btnMostrarTodos.Name = "btnMostrarTodos";
             btnMostrarTodos.Size = new Size(126, 40);
@@ -204,7 +215,7 @@ namespace CapaPresentacion
             dgvProductos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvProductos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvProductos.ColumnHeadersHeight = 29;
-            dgvProductos.Location = new Point(23, 333);
+            dgvProductos.Location = new Point(23, 365);
             dgvProductos.Margin = new Padding(3, 4, 3, 4);
             dgvProductos.MultiSelect = false;
             dgvProductos.Name = "dgvProductos";
@@ -219,7 +230,7 @@ namespace CapaPresentacion
             lblValorTotal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblValorTotal.AutoSize = true;
             lblValorTotal.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblValorTotal.Location = new Point(23, 687);
+            lblValorTotal.Location = new Point(23, 719);
             lblValorTotal.Name = "lblValorTotal";
             lblValorTotal.Size = new Size(255, 23);
             lblValorTotal.TabIndex = 19;
@@ -227,19 +238,60 @@ namespace CapaPresentacion
             // 
             // btnHabilitar
             // 
-            btnHabilitar.Location = new Point(434, 267);
+            btnHabilitar.Location = new Point(434, 299);
             btnHabilitar.Name = "btnHabilitar";
             btnHabilitar.Size = new Size(94, 40);
             btnHabilitar.TabIndex = 20;
             btnHabilitar.Text = "Habilitar";
             btnHabilitar.UseVisualStyleBackColor = true;
+            // TODO: menu de navegacion (entrada, consulta, sistema)
+            mnuCategoria.Name = "mnuCategoria";
+            mnuCategoria.Text = "Categoría";
+            mnuEntrada.DropDownItems.AddRange(new ToolStripItem[] { mnuCategoria });
+            mnuEntrada.Name = "mnuEntrada";
+            mnuEntrada.Text = "Entrada";
+
+            mnuConsultaProductos.Name = "mnuConsultaProductos";
+            mnuConsultaProductos.Text = "Productos";
+            mnuConsultaCategorias.Name = "mnuConsultaCategorias";
+            mnuConsultaCategorias.Text = "Categorías";
+            mnuConsulta.DropDownItems.AddRange(new ToolStripItem[] { mnuConsultaProductos, mnuConsultaCategorias });
+            mnuConsulta.Name = "mnuConsulta";
+            mnuConsulta.Text = "Consulta";
+
+            mnuAcercaDe.Name = "mnuAcercaDe";
+            mnuAcercaDe.Text = "Acerca de";
+            mnuSalir.Name = "mnuSalir";
+            mnuSalir.Text = "Salir";
+            mnuSistema.DropDownItems.AddRange(new ToolStripItem[] { mnuAcercaDe, mnuSalir });
+            mnuSistema.Name = "mnuSistema";
+            mnuSistema.Text = "Sistema";
+
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuEntrada, mnuConsulta, mnuSistema });
+            menuStrip1.Name = "menuStrip1";
+
+            // TODO: botones que abren los otros formularios
+            btnCategorias.Location = new Point(457, 165);
+            btnCategorias.Name = "btnCategorias";
+            btnCategorias.Size = new Size(120, 40);
+            btnCategorias.Text = "Categorías";
+
+            btnAcercaDe.Location = new Point(590, 165);
+            btnAcercaDe.Name = "btnAcercaDe";
+            btnAcercaDe.Size = new Size(120, 40);
+            btnAcercaDe.Text = "Acerca de";
+
             // 
             // FrmProducto
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1029, 733);
+            ClientSize = new Size(1029, 765);
             Controls.Add(btnHabilitar);
+            Controls.Add(btnCategorias);
+            Controls.Add(btnAcercaDe);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Controls.Add(lblCodigo);
             Controls.Add(lblNombre);
             Controls.Add(lblPrecio);
@@ -290,5 +342,16 @@ namespace CapaPresentacion
         private DataGridView dgvProductos;
         private Label lblValorTotal;
         private Button btnHabilitar;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem mnuEntrada;
+        private ToolStripMenuItem mnuCategoria;
+        private ToolStripMenuItem mnuConsulta;
+        private ToolStripMenuItem mnuConsultaProductos;
+        private ToolStripMenuItem mnuConsultaCategorias;
+        private ToolStripMenuItem mnuSistema;
+        private ToolStripMenuItem mnuAcercaDe;
+        private ToolStripMenuItem mnuSalir;
+        private Button btnCategorias;
+        private Button btnAcercaDe;
     }
 }
